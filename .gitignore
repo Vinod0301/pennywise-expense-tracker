@@ -1,0 +1,19 @@
+# Local secrets and data
+.env
+.env.local
+*.sqlite3
+# Ignore private files left by upgrades from old versions.
+private_receipts/
+# Python
+.venv*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+# Node
+node_modules/
+dist/
+# Editors
+.vscode/
+.idea/
+.DS_Store

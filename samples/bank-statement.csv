@@ -1,0 +1,4 @@
+date,title,type,amount,category,account,payment_method,description,reference
+2026-01-01,Groceries,expense,450.50,Food,Cash,UPI,Sample transaction,BANK-0001
+2026-01-02,Freelance invoice,income,3200.00,Freelance,Cash,Bank Transfer,Sample income,BANK-0002
+2026-01-03,Metro pass,expense,150.00,Transport,Cash,Cash,Sample expense,BANK-0003
