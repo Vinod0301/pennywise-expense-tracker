@@ -45,3 +45,30 @@ SPECTACULAR_SETTINGS["ENUM_NAME_OVERRIDES"] = {
     "CurrencyEnum": "tracker.models.CURRENCIES",
     "AccountTypeEnum": ["Bank", "Cash", "Wallet", "Credit Card"],
 }
+
+STATIC_ROOT = BASE_DIR / "staticfiles"
+
+if not DEBUG:
+
+    if "whitenoise.middleware.WhiteNoiseMiddleware" not in MIDDLEWARE:
+        MIDDLEWARE.insert(
+            1,
+            "whitenoise.middleware.WhiteNoiseMiddleware"
+        )
+
+    render_host = os.getenv("RENDER_EXTERNAL_HOSTNAME")
+
+    if render_host and render_host not in ALLOWED_HOSTS:
+        ALLOWED_HOSTS.append(render_host)
+
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_CONTENT_TYPE_NOSNIFF = True
+    X_FRAME_OPTIONS = "DENY"
+
+    if not os.getenv("DB_HOST"):
+        raise RuntimeError("Production database is not configured")
+
+    DATABASES["default"]["OPTIONS"] = {
+        "sslmode": "require"
+    }
